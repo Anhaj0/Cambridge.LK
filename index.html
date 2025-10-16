@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge English Academy Colombo - Your Future in English</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+        /* Custom styles to complement Tailwind */
+        :root {
+            --brand-blue: #0A246A; /* Deep blue from logo */
+            --brand-gold: #DAA520; /* Gold from logo */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .bg-brand-blue { background-color: var(--brand-blue); }
+        .text-brand-blue { color: var(--brand-blue); }
+        .border-brand-blue { border-color: var(--brand-blue); }
+        
+        .bg-brand-gold { background-color: var(--brand-gold); }
+        .text-brand-gold { color: var(--brand-gold); }
+        .border-brand-gold { border-color: var(--brand-gold); }
+        
+        /* Style for the active navigation link */
+        .nav-link-active {
+            color: var(--brand-blue);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--brand-gold);
+        }
+
+        /* Simple animation for page content appearing */
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gallery hover effect */
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <a href="#" data-page="home" class="nav-link">
+                <!-- Logo Image -->
+                <img src="logo.jpg" alt="Cambridge English Academy Colombo Logo" class="h-14">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="hidden lg:flex items-center space-x-6 text-sm">
+                <li><a href="#" data-page="home" class="nav-link hover:text-brand-blue transition duration-300">Home</a></li>
+                <li><a href="#" data-page="courses" class="nav-link hover:text-brand-blue transition duration-300">Our Courses</a></li>
+                <li><a href="#" data-page="timetable" class="nav-link hover:text-brand-blue transition duration-300">Timetable</a></li>
+                <li><a href="#" data-page="news" class="nav-link hover:text-brand-blue transition duration-300">News</a></li>
+                <li><a href="#" data-page="cambridge" class="nav-link hover:text-brand-blue transition duration-300">Cambridge English</a></li>
+                <li><a href="#" data-page="why-us" class="nav-link hover:text-brand-blue transition duration-300">Why Choose Us</a></li>
+                <li><a href="#" data-page="gallery" class="nav-link hover:text-brand-blue transition duration-300">Photo Gallery</a></li>
+                <li><a href="#" data-page="videos" class="nav-link hover:text-brand-blue transition duration-300">Video Gallery</a></li>
+                <li><a href="#" data-page="about" class="nav-link hover:text-brand-blue transition duration-300">About Us</a></li>
+                <li><a href="#" data-page="contact" class="nav-link hover:text-brand-blue transition duration-300">Contact Us</a></li>
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="lg:hidden p-2">
+                <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <ul class="flex flex-col items-center space-y-2 py-4">
+                <li><a href="#" data-page="home" class="nav-link mobile-nav-link py-2 text-lg">Home</a></li>
+                <li><a href="#" data-page="courses" class="nav-link mobile-nav-link py-2 text-lg">Our Courses</a></li>
+                <li><a href="#" data-page="timetable" class="nav-link mobile-nav-link py-2 text-lg">Timetable</a></li>
+                <li><a href="#" data-page="news" class="nav-link mobile-nav-link py-2 text-lg">News</a></li>
+                <li><a href="#" data-page="cambridge" class="nav-link mobile-nav-link py-2 text-lg">Cambridge English</a></li>
+                <li><a href="#" data-page="why-us" class="nav-link mobile-nav-link py-2 text-lg">Why Choose Us</a></li>
+                <li><a href="#" data-page="gallery" class="nav-link mobile-nav-link py-2 text-lg">Photo Gallery</a></li>
+                <li><a href="#" data-page="videos" class="nav-link mobile-nav-link py-2 text-lg">Video Gallery</a></li>
+                <li><a href="#" data-page="about" class="nav-link mobile-nav-link py-2 text-lg">About Us</a></li>
+                <li><a href="#" data-page="contact" class="nav-link mobile-nav-link py-2 text-lg">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 sm:px-6 py-12">
+
+        <!-- Each section below represents a "page". The 'hidden' class is toggled by JavaScript -->
+
+        <!-- 1. Home Page -->
+        <section id="home" class="page-content">
+            <!-- Hero Section -->
+            <div class="bg-brand-blue rounded-lg text-white p-8 md:p-20 text-center" style="background-image: url('https://placehold.co/1200x400/0A246A/ffffff?text=Welcome!'); background-size: cover; background-position: center;">
+                <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Master English with Confidence</h1>
+                <p class="text-md md:text-xl mb-8 max-w-3xl mx-auto">Join Cambridge English Academy Colombo to unlock your potential. We offer expert-led courses for all ages and skill levels.</p>
+                <a href="#" data-page="courses" class="nav-link bg-brand-gold text-brand-blue font-bold px-8 py-3 rounded-lg hover:bg-opacity-90 transition duration-300 text-lg">Explore Our Courses</a>
+            </div>
+
+            <!-- Key Features Section -->
+            <div class="grid md:grid-cols-3 gap-8 text-center mt-16">
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <i data-lucide="award" class="h-12 w-12 mx-auto text-brand-blue mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Expert Instructors</h3>
+                    <p class="text-gray-600">Learn from certified teachers with years of experience in English language education.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <i data-lucide="book-open-check" class="h-12 w-12 mx-auto text-brand-blue mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Proven Curriculum</h3>
+                    <p class="text-gray-600">Our courses are aligned with international standards, including Cambridge qualifications.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <i data-lucide="users" class="h-12 w-12 mx-auto text-brand-blue mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Supportive Community</h3>
+                    <p class="text-gray-600">Become part of a vibrant learning community that encourages growth and practice.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Us Page -->
+        <section id="about" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">About CEAC</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Our+Team" alt="Our Team" class="rounded-lg shadow-lg">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-brand-blue">Our Mission</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada. Nullam ac erat ante.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Curabitur sit amet quam id libero Faucibus auctor. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-16 bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-3xl font-bold text-center mb-8">Partnerships & Affiliations</h3>
+                <div class="flex justify-center items-center space-x-8 md:space-x-16 flex-wrap gap-4">
+                    <img src="https://placehold.co/150x80/cccccc/333333?text=Partner+Logo+1" alt="Partner 1" class="h-16 opacity-70 hover:opacity-100 transition">
+                    <img src="https://placehold.co/150x80/cccccc/333333?text=Partner+Logo+2" alt="Partner 2" class="h-16 opacity-70 hover:opacity-100 transition">
+                    <img src="https://placehold.co/150x80/cccccc/333333?text=Cambridge+Logo" alt="Cambridge" class="h-16 opacity-70 hover:opacity-100 transition">
+                    <img src="https://placehold.co/150x80/cccccc/333333?text=Partner+Logo+4" alt="Partner 4" class="h-16 opacity-70 hover:opacity-100 transition">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Why Choose Us Page -->
+        <section id="why-us" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Why Choose CEAC?</h2>
+            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-12">We provide an unparalleled learning environment with state-of-the-art facilities designed for success.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Modern+Classrooms" alt="Modern Classrooms" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Modern Classrooms</h3>
+                        <p class="text-gray-600">Interactive whiteboards, comfortable seating, and an engaging atmosphere.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Library+&+Resources" alt="Library" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Extensive Library</h3>
+                        <p class="text-gray-600">Access to a wide range of books, digital resources, and study materials.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Computer+Lab" alt="Computer Lab" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Computer Lab</h3>
+                        <p class="text-gray-600">Equipped with the latest software for language learning and practice tests.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Student+Lounge" alt="Student Lounge" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Student Lounge</h3>
+                        <p class="text-gray-600">A comfortable space for students to relax, socialize, and practice English.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Auditorium" alt="Auditorium" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Auditorium</h3>
+                        <p class="text-gray-600">For seminars, events, and special guest lectures to enhance learning.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Online+Portal" alt="Online Portal" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Online Learning Portal</h3>
+                        <p class="text-gray-600">24/7 access to course materials, assignments, and progress tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Our Courses Page -->
+        <section id="courses" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Our Courses</h2>
+            
+            <!-- Courses for Kids -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold mb-6 border-l-4 border-brand-gold pl-4">For Kids (Ages 6-12)</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-bold text-brand-blue">English Starters</h4>
+                        <p class="text-gray-600 mt-2">A fun, interactive introduction to English through games, songs, and stories. Perfect for young learners.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-bold text-brand-blue">Creative Communicators</h4>
+                        <p class="text-gray-600 mt-2">Focuses on building confidence in speaking and listening, with activities like role-playing and presentations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses for Teens -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold mb-6 border-l-4 border-brand-gold pl-4">For Teens (Ages 13-17)</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-bold text-brand-blue">Academic Achievers</h4>
+                        <p class="text-gray-600 mt-2">Develops grammar, vocabulary, and writing skills for school success and exam preparation.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-bold text-brand-blue">Debate & Public Speaking</h4>
+                        <p class="text-gray-600 mt-2">An advanced course to master persuasive speaking and critical thinking in English.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses for Adults -->
+            <div>
+                <h3 class="text-3xl font-bold mb-6 border-l-4 border-brand-gold pl-4">For Adults (Ages 18+)</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-bold text-brand-blue">Business English</h4>
+                        <p class="text-gray-600 mt-2">Tailored for professionals to excel in meetings, presentations, negotiations, and writing emails.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-bold text-brand-blue">Conversational Fluency</h4>
+                        <p class="text-gray-600 mt-2">Focuses on real-world conversations, improving pronunciation, and understanding cultural nuances.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Cambridge English Page -->
+        <section id="cambridge" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Cambridge English Qualifications</h2>
+            <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg">
+                 <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-brand-blue">Globally Recognized Excellence</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            CEAC is a proud preparation centre for Cambridge English Qualifications. These qualifications are in-depth exams that make learning English enjoyable, effective and rewarding.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Our courses are designed to help students prepare for these exams, which are recognized by thousands of universities, employers, and governments worldwide. A Cambridge certificate is a mark of excellence that opens doors to exciting opportunities.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Cambridge+Certificate" alt="Cambridge Certificate" class="rounded-lg shadow-md">
+                    </div>
+                </div>
+                <div class="mt-12">
+                     <h4 class="text-xl font-semibold text-center mb-6">We prepare students for qualifications including:</h4>
+                     <div class="flex justify-center flex-wrap gap-4">
+                        <span class="bg-blue-100 text-brand-blue font-medium px-4 py-2 rounded-full">A2 Key (KET)</span>
+                        <span class="bg-blue-100 text-brand-blue font-medium px-4 py-2 rounded-full">B1 Preliminary (PET)</span>
+                        <span class="bg-blue-100 text-brand-blue font-medium px-4 py-2 rounded-full">B2 First (FCE)</span>
+                        <span class="bg-blue-100 text-brand-blue font-medium px-4 py-2 rounded-full">C1 Advanced (CAE)</span>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Class Timetables Page -->
+        <section id="timetable" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Class Timetables</h2>
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-md overflow-x-auto">
+                <p class="text-center text-gray-600 mb-6">Here is our general weekly schedule. Please contact us for specific batch timings.</p>
+                <table class="w-full min-w-max text-center">
+                    <thead>
+                        <tr class="bg-blue-100">
+                            <th class="p-4 font-semibold">Time</th>
+                            <th class="p-4 font-semibold">Monday</th>
+                            <th class="p-4 font-semibold">Tuesday</th>
+                            <th class="p-4 font-semibold">Wednesday</th>
+                            <th class="p-4 font-semibold">Thursday</th>
+                            <th class="p-4 font-semibold">Friday</th>
+                            <th class="p-4 font-semibold">Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr class="border-b">
+                            <td class="p-4 font-medium">04:00 PM - 05:30 PM</td>
+                            <td>English Starters</td>
+                            <td>-</td>
+                            <td>English Starters</td>
+                            <td>-</td>
+                            <td>Creative Communicators</td>
+                            <td>Academic Achievers</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="p-4 font-medium">06:00 PM - 07:30 PM</td>
+                            <td>-</td>
+                            <td>Academic Achievers</td>
+                            <td>-</td>
+                            <td>Academic Achievers</td>
+                            <td>-</td>
+                            <td>Debate Club</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-medium">07:30 PM - 09:00 PM</td>
+                            <td>Business English</td>
+                            <td>Conversational Fluency</td>
+                            <td>Business English</td>
+                            <td>Conversational Fluency</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="text-center mt-8">
+                    <a href="#" class="bg-brand-blue text-white font-semibold px-6 py-3 rounded-lg hover:bg-opacity-90 transition duration-300 inline-flex items-center">
+                        <i data-lucide="download" class="h-5 w-5 mr-2"></i>
+                        Download Full Timetable (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. News & Announcements Page -->
+        <section id="news" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">News & Announcements</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=New+Courses" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">October 15, 2025</p>
+                        <h3 class="text-xl font-bold mb-3">New Evening Batches for Adults</h3>
+                        <p class="text-gray-600 mb-4">We are excited to announce new evening batches for our Business English and Conversational Fluency courses...</p>
+                        <a href="#" class="font-semibold text-brand-blue hover:underline">Read More &rarr;</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Workshop" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">October 10, 2025</p>
+                        <h3 class="text-xl font-bold mb-3">Free Public Speaking Workshop</h3>
+                        <p class="text-gray-600 mb-4">Join us for a free workshop on public speaking this Saturday. Limited seats available. Register now!</p>
+                        <a href="#" class="font-semibold text-brand-blue hover:underline">Read More &rarr;</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x400/e0e7ff/0A246A?text=Success+Stories" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">October 5, 2025</p>
+                        <h3 class="text-xl font-bold mb-3">Student Success in Cambridge Exams</h3>
+                        <p class="text-gray-600 mb-4">Congratulations to our students for their outstanding results in the recent Cambridge English exams!</p>
+                        <a href="#" class="font-semibold text-brand-blue hover:underline">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Photo Gallery Page -->
+        <section id="gallery" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Photo Gallery</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Activity" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Presentation" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Discussion" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Library" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Event+Day" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Computer+Lab" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Fun+Learning" class="w-full h-full object-cover"></div>
+                <div class="gallery-item rounded-lg shadow-md"><img src="https://placehold.co/400x400/e0e7ff/0A246A?text=Graduation" class="w-full h-full object-cover"></div>
+            </div>
+        </section>
+
+        <!-- 9. Video Gallery Page -->
+        <section id="videos" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Video Gallery</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="gallery-item bg-white rounded-lg shadow-md">
+                    <img src="https://placehold.co/600x350/333333/ffffff?text=Video+Thumbnail" class="w-full h-48 object-cover">
+                    <div class="gallery-overlay"><i data-lucide="play-circle" class="h-16 w-16"></i></div>
+                    <h3 class="p-4 font-semibold text-lg">Student Testimonials</h3>
+                </div>
+                <div class="gallery-item bg-white rounded-lg shadow-md">
+                    <img src="https://placehold.co/600x350/333333/ffffff?text=Video+Thumbnail" class="w-full h-48 object-cover">
+                    <div class="gallery-overlay"><i data-lucide="play-circle" class="h-16 w-16"></i></div>
+                    <h3 class="p-4 font-semibold text-lg">A Day at CEAC</h3>
+                </div>
+                <div class="gallery-item bg-white rounded-lg shadow-md">
+                    <img src="https://placehold.co/600x350/333333/ffffff?text=Video+Thumbnail" class="w-full h-48 object-cover">
+                    <div class="gallery-overlay"><i data-lucide="play-circle" class="h-16 w-16"></i></div>
+                    <h3 class="p-4 font-semibold text-lg">Message from the Director</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Contact Us Page -->
+        <section id="contact" class="page-content hidden">
+            <h2 class="text-4xl font-bold text-center mb-10">Contact Us</h2>
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg grid md:grid-cols-2 gap-12">
+                <!-- Form -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Send us a Message</h3>
+                    <form action="#" method="POST">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-medium mb-1">Your Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-brand-blue focus:border-brand-blue">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-medium mb-1">Your Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-brand-blue focus:border-brand-blue">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 font-medium mb-1">Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-brand-blue focus:border-brand-blue"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-blue text-white font-bold px-6 py-3 rounded-lg hover:bg-opacity-90 transition duration-300">Submit Message</button>
+                    </form>
+                </div>
+                <!-- Details & QR Codes -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Our Details</h3>
+                    <div class="space-y-4 text-md sm:text-lg">
+                        <p class="flex items-start"><i data-lucide="map-pin" class="h-6 w-6 mr-3 text-brand-blue flex-shrink-0"></i>123 Learning Lane, Education City, Colombo</p>
+                        <p class="flex items-center"><i data-lucide="phone" class="h-6 w-6 mr-3 text-brand-blue"></i>+94 12 345 6789</p>
+                        <p class="flex items-center"><i data-lucide="mail" class="h-6 w-6 mr-3 text-brand-blue"></i>contact@ceac.com</p>
+                    </div>
+                    <hr class="my-8">
+                    <h3 class="text-2xl font-bold mb-4">Connect with Us</h3>
+                    <div class="flex justify-around items-start text-center gap-2">
+                        <div>
+                            <img src="https://placehold.co/120x120/ffffff/000000?text=Facebook+QR" alt="Facebook QR Code" class="mx-auto rounded-lg shadow-sm">
+                            <p class="mt-2 font-semibold">Facebook</p>
+                        </div>
+                         <div>
+                            <img src="https://placehold.co/120x120/ffffff/000000?text=Instagram+QR" alt="Instagram QR Code" class="mx-auto rounded-lg shadow-sm">
+                            <p class="mt-2 font-semibold">Instagram</p>
+                        </div>
+                         <div>
+                            <img src="https://placehold.co/120x120/ffffff/000000?text=WhatsApp+QR" alt="WhatsApp QR Code" class="mx-auto rounded-lg shadow-sm">
+                            <p class="mt-2 font-semibold">WhatsApp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Cambridge English Academy</h3>
+                    <p class="text-gray-400">Your partner in mastering the English language. Join us to build a confident future.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" data-page="about" class="nav-link hover:text-white">About Us</a></li>
+                        <li><a href="#" data-page="courses" class="nav-link hover:text-white">Courses</a></li>
+                        <li><a href="#" data-page="contact" class="nav-link hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                     <div class="flex space-x-4 justify-center md:justify-start">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="youtube" class="h-6 w-6"></i></a>
+                     </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500">
+                <p>&copy; 2025 Cambridge English Academy Colombo. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Page Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- Page Switching Logic ---
+            function showPage(pageId) {
+                // Hide all pages
+                pageContents.forEach(page => {
+                    page.classList.add('hidden');
+                });
+
+                // Show the target page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                // Update active link style
+                updateActiveLink(pageId);
+                
+                // Scroll to top on page change
+                window.scrollTo(0, 0);
+            }
+
+            function updateActiveLink(pageId) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                     if (link.dataset.page === pageId) {
+                        link.classList.add('nav-link-active');
+                    } else {
+                        link.classList.remove('nav-link-active');
+                    }
+                });
+            }
+
+            // Add click listeners to all navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const pageId = this.dataset.page;
+                    if(pageId){
+                        showPage(pageId);
+                        // Hide mobile menu if it's open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                             mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+
+            // --- Mobile Menu Logic ---
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Initialize Icons and Default Page ---
+            lucide.createIcons();
+            
+            // Show the home page by default
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
+
